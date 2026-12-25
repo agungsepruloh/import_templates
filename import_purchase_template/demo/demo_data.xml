@@ -1,0 +1,105 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Empty draft RFQ (boundary: no lines, no approval date) -->
+    <record id="purchase_order_demo_draft_empty" model="purchase.order">
+        <field name="name">DEMO-PO-EMPTY</field>
+        <field name="partner_id" ref="base.res_partner_1"/>
+        <field name="user_id" ref="base.user_admin"/>
+        <field name="state">draft</field>
+        <field name="date_order">2025-01-05 08:00:00</field>
+    </record>
+
+    <!-- Sent RFQ waiting for vendor confirmation -->
+    <record id="purchase_order_demo_sent" model="purchase.order">
+        <field name="name">DEMO-PO-SENT</field>
+        <field name="partner_id" ref="base.res_partner_2"/>
+        <field name="user_id" ref="base.user_admin"/>
+        <field name="state">sent</field>
+        <field name="date_order">2025-01-06 09:15:00</field>
+        <field name="order_line" eval="[(5, 0, 0), (0, 0, {
+            'product_id': ref('product.product_delivery_01'),
+            'name': 'Demo delivery line',
+            'price_unit': 120.00,
+            'product_qty': 4.0,
+            'product_uom': ref('uom.product_uom_unit'),
+            'date_planned': '2025-01-20 08:00:00',
+        })]"/>
+    </record>
+
+    <!-- Confirmed purchase order with an explicit approval date -->
+    <record id="purchase_order_demo_confirmed" model="purchase.order">
+        <field name="name">DEMO-PO-CONFIRMED</field>
+        <field name="partner_id" ref="base.res_partner_3"/>
+        <field name="user_id" ref="base.user_admin"/>
+        <field name="state">purchase</field>
+        <field name="date_order">2025-01-10 10:00:00</field>
+        <field name="date_approve">2025-01-15 09:30:00</field>
+        <field name="order_line" eval="[(5, 0, 0), (0, 0, {
+            'product_id': ref('product.product_product_25'),
+            'name': 'Demo product 25 line',
+            'price_unit': 286.70,
+            'product_qty': 3.0,
+            'product_uom': ref('uom.product_uom_unit'),
+            'date_planned': '2025-01-25 08:00:00',
+        }), (0, 0, {
+            'product_id': ref('product.product_product_27'),
+            'name': 'Demo product 27 line',
+            'price_unit': 89.50,
+            'product_qty': 2.0,
+            'product_uom': ref('uom.product_uom_unit'),
+            'date_planned': '2025-01-25 08:00:00',
+        })]"/>
+    </record>
+
+    <!-- Confirmed purchase order without approval date (edge case) -->
+    <record id="purchase_order_demo_confirmed_no_approval" model="purchase.order">
+        <field name="name">DEMO-PO-NO-APPROVAL</field>
+        <field name="partner_id" ref="base.res_partner_12"/>
+        <field name="user_id" ref="base.user_admin"/>
+        <field name="state">purchase</field>
+        <field name="date_order">2025-01-12 11:00:00</field>
+        <field name="order_line" eval="[(5, 0, 0), (0, 0, {
+            'product_id': ref('product.product_product_25'),
+            'name': 'Demo product 25 line',
+            'price_unit': 286.70,
+            'product_qty': 1.0,
+            'product_uom': ref('uom.product_uom_unit'),
+            'date_planned': '2025-01-30 08:00:00',
+        })]"/>
+    </record>
+
+    <!-- Completed purchase order -->
+    <record id="purchase_order_demo_done" model="purchase.order">
+        <field name="name">DEMO-PO-DONE</field>
+        <field name="partner_id" ref="base.res_partner_1"/>
+        <field name="user_id" ref="base.user_admin"/>
+        <field name="state">done</field>
+        <field name="date_order">2024-12-01 08:30:00</field>
+        <field name="date_approve">2024-12-05 15:45:00</field>
+        <field name="order_line" eval="[(5, 0, 0), (0, 0, {
+            'product_id': ref('product.product_delivery_01'),
+            'name': 'Demo delivery line',
+            'price_unit': 99.00,
+            'product_qty': 6.0,
+            'product_uom': ref('uom.product_uom_unit'),
+            'date_planned': '2024-12-15 08:00:00',
+        })]"/>
+    </record>
+
+    <!-- Cancelled purchase order -->
+    <record id="purchase_order_demo_cancelled" model="purchase.order">
+        <field name="name">DEMO-PO-CANCELLED</field>
+        <field name="partner_id" ref="base.res_partner_2"/>
+        <field name="user_id" ref="base.user_admin"/>
+        <field name="state">cancel</field>
+        <field name="date_order">2024-11-20 13:00:00</field>
+        <field name="order_line" eval="[(5, 0, 0), (0, 0, {
+            'product_id': ref('product.product_delivery_01'),
+            'name': 'Demo delivery line',
+            'price_unit': 65.00,
+            'product_qty': 2.0,
+            'product_uom': ref('uom.product_uom_unit'),
+            'date_planned': '2024-12-01 08:00:00',
+        })]"/>
+    </record>
+</odoo>

@@ -1,0 +1,96 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Empty draft quotation (boundary: no order lines) -->
+    <record id="sale_order_demo_quotation_empty" model="sale.order">
+        <field name="name">DEMO-SO-EMPTY</field>
+        <field name="partner_id" ref="base.res_partner_1"/>
+        <field name="partner_invoice_id" ref="base.res_partner_1"/>
+        <field name="partner_shipping_id" ref="base.res_partner_1"/>
+        <field name="user_id" ref="base.user_demo"/>
+        <field name="team_id" ref="sales_team.team_sales_department"/>
+        <field name="state">draft</field>
+        <field name="date_order">2025-01-05 08:00:00</field>
+    </record>
+
+    <!-- Draft quotation with lines -->
+    <record id="sale_order_demo_quotation" model="sale.order">
+        <field name="name">DEMO-SO-QUOTATION</field>
+        <field name="partner_id" ref="base.res_partner_2"/>
+        <field name="partner_invoice_id" ref="base.res_partner_2"/>
+        <field name="partner_shipping_id" ref="base.res_partner_2"/>
+        <field name="user_id" ref="base.user_demo"/>
+        <field name="team_id" ref="sales_team.team_sales_department"/>
+        <field name="state">draft</field>
+        <field name="date_order">2025-01-06 10:30:00</field>
+        <field name="order_line" eval="[(5, 0, 0), (0, 0, {
+            'product_id': ref('product.product_product_25'),
+            'name': 'Demo product 25 line',
+            'price_unit': 295.00,
+            'product_uom_qty': 2.0,
+            'product_uom': ref('uom.product_uom_unit'),
+        })]"/>
+    </record>
+
+    <!-- Sent quotation -->
+    <record id="sale_order_demo_sent" model="sale.order">
+        <field name="name">DEMO-SO-SENT</field>
+        <field name="partner_id" ref="base.res_partner_4"/>
+        <field name="partner_invoice_id" ref="base.res_partner_4"/>
+        <field name="partner_shipping_id" ref="base.res_partner_4"/>
+        <field name="user_id" ref="base.user_demo"/>
+        <field name="team_id" ref="sales_team.team_sales_department"/>
+        <field name="state">sent</field>
+        <field name="date_order">2025-01-07 14:00:00</field>
+        <field name="order_line" eval="[(5, 0, 0), (0, 0, {
+            'product_id': ref('product.product_delivery_01'),
+            'name': 'Demo delivery line',
+            'price_unit': 65.00,
+            'product_uom_qty': 3.0,
+            'product_uom': ref('uom.product_uom_unit'),
+        }), (0, 0, {
+            'product_id': ref('product.product_delivery_02'),
+            'name': 'Demo delivery line 2',
+            'price_unit': 145.00,
+            'product_uom_qty': 1.0,
+            'product_uom': ref('uom.product_uom_unit'),
+        })]"/>
+    </record>
+
+    <!-- Confirmed sales order (confirmed through the standard action) -->
+    <record id="sale_order_demo_confirmed" model="sale.order">
+        <field name="name">DEMO-SO-CONFIRMED</field>
+        <field name="partner_id" ref="base.res_partner_12"/>
+        <field name="partner_invoice_id" ref="base.res_partner_12"/>
+        <field name="partner_shipping_id" ref="base.res_partner_12"/>
+        <field name="user_id" ref="base.user_demo"/>
+        <field name="team_id" ref="sales_team.team_sales_department"/>
+        <field name="date_order">2024-12-10 09:00:00</field>
+        <field name="order_line" eval="[(5, 0, 0), (0, 0, {
+            'product_id': ref('product.product_product_25'),
+            'name': 'Demo product 25 line',
+            'price_unit': 295.00,
+            'product_uom_qty': 4.0,
+            'product_uom': ref('uom.product_uom_unit'),
+        })]"/>
+    </record>
+    <function model="sale.order" name="action_confirm" eval="[[ref('sale_order_demo_confirmed')]]"/>
+
+    <!-- Cancelled sales order -->
+    <record id="sale_order_demo_cancelled" model="sale.order">
+        <field name="name">DEMO-SO-CANCELLED</field>
+        <field name="partner_id" ref="base.res_partner_1"/>
+        <field name="partner_invoice_id" ref="base.res_partner_1"/>
+        <field name="partner_shipping_id" ref="base.res_partner_1"/>
+        <field name="user_id" ref="base.user_demo"/>
+        <field name="team_id" ref="sales_team.team_sales_department"/>
+        <field name="state">cancel</field>
+        <field name="date_order">2024-11-15 11:00:00</field>
+        <field name="order_line" eval="[(5, 0, 0), (0, 0, {
+            'product_id': ref('product.product_delivery_01'),
+            'name': 'Demo delivery line',
+            'price_unit': 65.00,
+            'product_uom_qty': 1.0,
+            'product_uom': ref('uom.product_uom_unit'),
+        })]"/>
+    </record>
+</odoo>
